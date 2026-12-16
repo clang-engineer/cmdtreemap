@@ -5,7 +5,7 @@
     {
       "id": "file-operations",
       "name": "File Operations",
-      "domain": "domain:files",
+      "domain": "domain:terminal",
       "aliases": [
         "map-0"
       ],
@@ -271,7 +271,7 @@
     {
       "id": "text-search",
       "name": "Text Search",
-      "domain": "domain:files",
+      "domain": "domain:terminal",
       "aliases": [
         "map-1"
       ],
@@ -317,7 +317,7 @@
     {
       "id": "text-processing",
       "name": "Text Processing",
-      "domain": "domain:files",
+      "domain": "domain:terminal",
       "aliases": [
         "map-2"
       ],
@@ -490,7 +490,7 @@
     {
       "id": "navigation",
       "name": "Navigation",
-      "domain": "domain:files",
+      "domain": "domain:terminal",
       "aliases": [
         "map-4"
       ],
@@ -596,7 +596,7 @@
     {
       "id": "terminal-file-managers",
       "name": "Terminal File Managers",
-      "domain": "domain:files",
+      "domain": "domain:terminal",
       "why": "터미널에서 파일을 탐색·선택·관리하는 경쟁 TUI의 사용성과 설계 우선순위를 비교한다. GitHub Stars는 저장소에서 최신 값을 확인한다.",
       "commands": [
         {
@@ -741,7 +741,7 @@
     {
       "id": "compression",
       "name": "Compression",
-      "domain": "domain:files",
+      "domain": "domain:terminal",
       "aliases": [
         "map-12"
       ],
@@ -3022,7 +3022,7 @@
     {
       "id": "log-monitoring",
       "name": "Log Monitoring",
-      "domain": "domain:operations",
+      "domain": "domain:observability",
       "aliases": [
         "map-3"
       ],
@@ -3115,7 +3115,7 @@
     {
       "id": "system-monitoring",
       "name": "System Monitoring",
-      "domain": "domain:operations",
+      "domain": "domain:desktop",
       "aliases": [
         "map-6"
       ],
@@ -3280,7 +3280,7 @@
     {
       "id": "kubernetes",
       "name": "Kubernetes",
-      "domain": "domain:operations",
+      "domain": "domain:container",
       "aliases": [],
       "why": "클러스터 API를 다루는 CLI와 상태·로그를 탐색하는 대화형 UI의 역할을 구분한다.",
       "commands": [
@@ -3366,7 +3366,7 @@
     {
       "id": "system-services",
       "name": "System Services",
-      "domain": "domain:operations",
+      "domain": "domain:infrastructure",
       "aliases": [],
       "why": "",
       "commands": [
@@ -3381,7 +3381,7 @@
     {
       "id": "network",
       "name": "Network",
-      "domain": "domain:operations",
+      "domain": "domain:network",
       "aliases": [
         "map-7"
       ],
@@ -3522,9 +3522,215 @@
       ]
     },
     {
+      "id": "mesh-vpn",
+      "name": "Mesh VPN & Overlay Networks",
+      "domain": "domain:network",
+      "aliases": [],
+      "why": "기기 간 사설 연결을 구성하는 기반 터널 기술과 네트워크 관리 솔루션을 구분한다.",
+      "commands": [
+        {
+          "name": "wireguard",
+          "description": "암호화된 IP 터널을 제공하는 VPN 프로토콜과 구현체. 피어 설정과 키 관리는 별도로 구성한다.",
+          "url": "https://www.wireguard.com/"
+        },
+        {
+          "name": "tailscale",
+          "description": "WireGuard 기반 사설 네트워크. 기기 등록, 접근 정책, NAT 통과와 릴레이를 관리한다.",
+          "url": "https://github.com/tailscale/tailscale"
+        },
+        {
+          "name": "headscale",
+          "description": "Tailscale 클라이언트를 위한 자체 호스팅 제어 서버 구현체.",
+          "url": "https://github.com/juanfont/headscale"
+        },
+        {
+          "name": "netbird",
+          "description": "WireGuard 기반 메시 VPN으로 관리형 서비스와 자체 호스팅을 지원한다.",
+          "url": "https://github.com/netbirdio/netbird"
+        },
+        {
+          "name": "zerotier",
+          "description": "가상 이더넷 네트워크를 구성하는 독자적인 오버레이 솔루션.",
+          "url": "https://github.com/zerotier/ZeroTierOne"
+        },
+        {
+          "name": "nebula",
+          "description": "인증서 기반의 암호화된 오버레이 네트워크.",
+          "url": "https://github.com/slackhq/nebula"
+        },
+        {
+          "name": "easytier",
+          "description": "분산형 가상 사설 네트워크를 구성하는 오버레이 솔루션.",
+          "url": "https://github.com/EasyTier/EasyTier"
+        },
+        {
+          "name": "netmaker",
+          "description": "WireGuard 기반 가상 네트워크의 구성과 관리를 자동화한다.",
+          "url": "https://github.com/gravitl/netmaker"
+        },
+        {
+          "name": "innernet",
+          "description": "WireGuard 기반 사설 네트워크의 피어와 주소 관리를 지원한다.",
+          "url": "https://github.com/tonarino/innernet"
+        },
+        {
+          "name": "wg-easy",
+          "description": "WireGuard 서버와 피어 설정을 관리하는 웹 UI.",
+          "url": "https://github.com/wg-easy/wg-easy"
+        },
+        {
+          "name": "wgdashboard",
+          "description": "WireGuard 설정과 연결 상태를 관리하는 웹 UI.",
+          "url": "https://github.com/WGDashboard/WGDashboard"
+        },
+        {
+          "name": "wg-portal",
+          "description": "WireGuard 피어와 사용자 설정을 관리하는 웹 도구.",
+          "url": "https://github.com/h44z/wg-portal"
+        },
+        {
+          "name": "firezone",
+          "description": "WireGuard 기반 리소스 접근 관리 솔루션.",
+          "url": "https://github.com/firezone/firezone"
+        },
+        {
+          "name": "defguard",
+          "description": "WireGuard 기반 VPN과 사용자 인증을 관리하는 솔루션.",
+          "url": "https://github.com/DefGuard/defguard"
+        }
+      ],
+      "relations": [
+        {
+          "from": "wireguard",
+          "to": "tailscale",
+          "relation": "wrapper",
+          "group": "mesh-vpn",
+          "solution": "WireGuard 터널 위에 피어 및 네트워크 관리 기능을 제공한다.",
+          "boundary": "WireGuard 자체와 동일한 제품이나 설정 형식은 아니다."
+        },
+        {
+          "from": "wireguard",
+          "to": "netbird",
+          "relation": "wrapper",
+          "group": "mesh-vpn",
+          "solution": "WireGuard 터널 위에 피어 및 네트워크 관리 기능을 제공한다.",
+          "boundary": "WireGuard 자체와 동일한 제품이나 설정 형식은 아니다."
+        },
+        {
+          "from": "wireguard",
+          "to": "netmaker",
+          "relation": "wrapper",
+          "group": "mesh-vpn",
+          "solution": "WireGuard 터널 위에 피어 및 네트워크 관리 기능을 제공한다.",
+          "boundary": "WireGuard 자체와 동일한 제품이나 설정 형식은 아니다."
+        },
+        {
+          "from": "wireguard",
+          "to": "innernet",
+          "relation": "wrapper",
+          "group": "mesh-vpn",
+          "solution": "WireGuard 터널 위에 피어 및 네트워크 관리 기능을 제공한다.",
+          "boundary": "WireGuard 자체와 동일한 제품이나 설정 형식은 아니다."
+        },
+        {
+          "from": "tailscale",
+          "to": "headscale",
+          "relation": "complement",
+          "group": "control-plane",
+          "solution": "Tailscale 클라이언트의 제어 서버를 자체 운영한다.",
+          "boundary": "클라이언트 전체를 대체하지 않으며 관리형 서비스의 모든 기능과 호환된다고 가정하지 않는다."
+        },
+        {
+          "from": "tailscale",
+          "to": "netbird",
+          "relation": "alternative",
+          "group": "mesh-vpn",
+          "solution": "기기 간 사설 오버레이 연결을 제공하는 대안이다.",
+          "boundary": "프로토콜, 제어 구조, 플랫폼 지원 및 운영 비용은 서로 다르다."
+        },
+        {
+          "from": "tailscale",
+          "to": "zerotier",
+          "relation": "alternative",
+          "group": "mesh-vpn",
+          "solution": "기기 간 사설 오버레이 연결을 제공하는 대안이다.",
+          "boundary": "프로토콜, 제어 구조, 플랫폼 지원 및 운영 비용은 서로 다르다."
+        },
+        {
+          "from": "tailscale",
+          "to": "nebula",
+          "relation": "alternative",
+          "group": "mesh-vpn",
+          "solution": "기기 간 사설 오버레이 연결을 제공하는 대안이다.",
+          "boundary": "프로토콜, 제어 구조, 플랫폼 지원 및 운영 비용은 서로 다르다."
+        },
+        {
+          "from": "tailscale",
+          "to": "easytier",
+          "relation": "alternative",
+          "group": "mesh-vpn",
+          "solution": "기기 간 사설 오버레이 연결을 제공하는 대안이다.",
+          "boundary": "프로토콜, 제어 구조, 플랫폼 지원 및 운영 비용은 서로 다르다."
+        },
+        {
+          "from": "wireguard",
+          "to": "wg-easy",
+          "relation": "complement",
+          "group": "wireguard-management",
+          "solution": "WireGuard 서버와 피어 설정을 관리하는 웹 UI.",
+          "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+        },
+        {
+          "from": "wireguard",
+          "to": "wgdashboard",
+          "relation": "complement",
+          "group": "wireguard-management",
+          "solution": "WireGuard 설정과 연결 상태를 관리하는 웹 UI.",
+          "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+        },
+        {
+          "from": "wireguard",
+          "to": "wg-portal",
+          "relation": "complement",
+          "group": "wireguard-management",
+          "solution": "WireGuard 피어와 사용자 설정을 관리하는 웹 도구.",
+          "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+        },
+        {
+          "from": "wireguard",
+          "to": "firezone",
+          "relation": "complement",
+          "group": "access-management",
+          "solution": "WireGuard 기반 리소스 접근 관리 솔루션.",
+          "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+        },
+        {
+          "from": "wireguard",
+          "to": "defguard",
+          "relation": "complement",
+          "group": "access-management",
+          "solution": "WireGuard 기반 VPN과 사용자 인증을 관리하는 솔루션.",
+          "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+        }
+      ],
+      "discovery_links": [
+        {
+          "label": "GitHub · 분야별 인기 프로젝트",
+          "provider": "github",
+          "topic": "mesh-vpn",
+          "query": "topic:mesh-vpn",
+          "url": "https://github.com/search?q=topic%3Amesh-vpn&type=repositories&s=stars&o=desc"
+        },
+        {
+          "label": "Radar · 분야별 랭킹",
+          "url": "https://clang-engineer.github.io/radar/"
+        }
+      ]
+    },
+    {
       "id": "remote-shell-environments",
       "name": "Remote Shell Environments",
-      "domain": "domain:operations",
+      "domain": "domain:network",
       "aliases": [],
       "why": "SSH 접속과 원격 셸 환경 배포를 구분하고, 셸 및 확장 패키지를 탐색한다.",
       "commands": [
@@ -3896,7 +4102,7 @@
     {
       "id": "http",
       "name": "HTTP",
-      "domain": "domain:operations",
+      "domain": "domain:network",
       "aliases": [
         "map-10"
       ],
@@ -4454,7 +4660,7 @@
     {
       "id": "window-managers",
       "name": "Window Managers",
-      "domain": "domain:environment",
+      "domain": "domain:desktop",
       "aliases": [
         "map-15"
       ],
@@ -4571,7 +4777,7 @@
     {
       "id": "desktop-automation",
       "name": "Desktop Automation",
-      "domain": "domain:environment",
+      "domain": "domain:desktop",
       "aliases": [],
       "why": "",
       "commands": [
@@ -4653,9 +4859,25 @@
       ]
     },
     {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "domain": "domain:desktop",
+      "why": "브라우저에서 탭과 북마크를 탐색하고 관리한다",
+      "commands": [
+        {
+          "name": "Chrome",
+          "tool_id": "chrome",
+          "kind": "gui",
+          "description": "탭·북마크·방문 기록 관리와 개발자 도구를 제공하는 웹 브라우저.",
+          "url": "https://www.google.com/chrome/"
+        }
+      ],
+      "relations": []
+    },
+    {
       "id": "theme-management",
       "name": "Theme Management",
-      "domain": "domain:environment",
+      "domain": "domain:desktop",
       "why": "여러 개발 도구의 색상 테마를 일관되게 관리한다.",
       "commands": [
         {
@@ -4722,7 +4944,7 @@
     {
       "id": "task-runners",
       "name": "Task Runners",
-      "domain": "domain:development",
+      "domain": "domain:environment",
       "aliases": [],
       "why": "반복 작업과 명령 묶음을 실행한다.",
       "commands": [
@@ -4885,7 +5107,7 @@
     {
       "id": "runtime-management",
       "name": "Runtime & Package Management",
-      "domain": "domain:development",
+      "domain": "domain:environment",
       "aliases": [
         "purpose:runtime",
         "Runtime Management"
@@ -5039,7 +5261,7 @@
     {
       "id": "containers",
       "name": "Containers",
-      "domain": "domain:development",
+      "domain": "domain:container",
       "aliases": [
         "map-23"
       ],
@@ -5181,7 +5403,7 @@
     {
       "id": "ai-coding",
       "name": "AI Coding Assistants",
-      "domain": "domain:development",
+      "domain": "domain:ai-agent",
       "aliases": [
         "Neovim Plugins · AI",
         "map-30"
@@ -5395,7 +5617,7 @@
     {
       "id": "secret-management",
       "name": "Secret Management",
-      "domain": "domain:operations",
+      "domain": "domain:environment",
       "aliases": [
         "purpose:secrets"
       ],
@@ -5498,7 +5720,7 @@
     {
       "id": "declarative-system-managers",
       "name": "Declarative System Management",
-      "domain": "domain:environment",
+      "domain": "domain:infrastructure",
       "why": "",
       "commands": [
         {
@@ -5529,57 +5751,85 @@
   ],
   "domains": [
     {
+      "id": "domain:ai-agent",
+      "name": "AI Agent"
+    },
+    {
       "id": "domain:terminal",
-      "name": "터미널·셸",
+      "name": "Terminal",
       "aliases": [
-        "터미널·셸 환경"
+        "터미널·셸",
+        "터미널·셸 환경",
+        "domain:files",
+        "파일·검색·텍스트"
       ]
     },
     {
-      "id": "domain:files",
-      "name": "파일·검색·텍스트"
-    },
-    {
       "id": "domain:editor",
-      "name": "편집기·문서",
+      "name": "Editor",
       "aliases": [
+        "편집기·문서",
         "코드·문서 편집"
       ]
     },
     {
-      "id": "domain:vcs",
-      "name": "Git·버전 관리",
-      "aliases": [
-        "버전 관리"
-      ]
-    },
-    {
-      "id": "domain:database",
-      "name": "데이터베이스·검색 엔진",
-      "aliases": [
-        "데이터 저장·검색"
-      ]
-    },
-    {
-      "id": "domain:operations",
-      "name": "시스템·네트워크 운영"
-    },
-    {
-      "id": "domain:environment",
-      "name": "환경 설정·데스크톱",
-      "aliases": [
-        "설정·창·작업 관리"
-      ]
-    },
-    {
       "id": "domain:development",
-      "name": "개발·자동화",
+      "name": "Software Development",
       "aliases": [
+        "개발·자동화",
         "Development",
         "map-13",
         "개발 도구",
         "개발·실행·보안"
       ]
+    },
+    {
+      "id": "domain:vcs",
+      "name": "Version Control & Collaboration",
+      "aliases": [
+        "Git·버전 관리",
+        "버전 관리"
+      ]
+    },
+    {
+      "id": "domain:container",
+      "name": "Container"
+    },
+    {
+      "id": "domain:environment",
+      "name": "Developer Environment",
+      "aliases": [
+        "환경 설정·데스크톱",
+        "설정·창·작업 관리"
+      ]
+    },
+    {
+      "id": "domain:desktop",
+      "name": "Desktop & Workspace"
+    },
+    {
+      "id": "domain:network",
+      "name": "Network & API"
+    },
+    {
+      "id": "domain:infrastructure",
+      "name": "Infrastructure & Delivery",
+      "aliases": [
+        "domain:operations",
+        "시스템·네트워크 운영"
+      ]
+    },
+    {
+      "id": "domain:database",
+      "name": "Data",
+      "aliases": [
+        "데이터베이스·검색 엔진",
+        "데이터 저장·검색"
+      ]
+    },
+    {
+      "id": "domain:observability",
+      "name": "Observability"
     }
   ]
 }

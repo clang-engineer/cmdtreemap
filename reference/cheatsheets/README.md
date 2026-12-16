@@ -76,6 +76,12 @@
 | [systemd.md](systemd.md) | systemd 서비스/타이머 관리 + journalctl 로그 |
 | [mole.md](mole.md) | Mole — macOS 디스크 분석·정리·앱 제거와 삭제 전 검토 |
 
+## 브라우저
+
+| 파일 | 설명 |
+|------|------|
+| [chrome.md](chrome.md) | Chrome macOS 단축키 — 창·탭·북마크·개발 도구 |
+
 ## macOS
 
 | 파일 | 설명 |
