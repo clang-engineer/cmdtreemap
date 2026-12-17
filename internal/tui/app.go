@@ -1284,7 +1284,7 @@ func (m *Model) buildPreviewContent(cmd *model.Command, d *model.Relation) strin
 		b.WriteString(labelStyle.Render("관계"))
 		b.WriteString("\n  " + valueStyle.Render(d.From+" → "+d.To))
 		if relation := relationTypeLabel(d.Relation); relation != "" {
-			b.WriteString("\n  " + dimStyle.Render("유형: "+relation))
+			b.WriteString("\n  " + helpStyle.Render("유형: "+relation))
 		}
 		problem := d.Problem
 		if problem == "" {
