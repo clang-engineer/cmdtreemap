@@ -29,6 +29,8 @@ Timer는 일정에 따라 연결된 Service를 활성화하는 별도 Unit이다
 
 ## 1. Unit 정의 — 파일과 우선순위
 
+systemd는 실행 프로세스의 수명 주기(시작·실패·재시작·부팅 등록)를 선언적으로 관리한다. 시스템 전체의 PID 1 manager와 사용자별 `systemd --user` manager가 있으며, 관리 명령은 각각 `systemctl`과 `systemctl --user`다.
+
 Unit은 서비스·타이머 등의 **선언된 관리 대상**이다. 파일을 수정했다면 `daemon-reload`로 정의를 다시 읽게 하고, 실제 서비스 실행 상태는 별도로 관리한다.
 
 ### 서비스 파일 위치
@@ -68,6 +70,16 @@ Environment=NODE_ENV=production
 WantedBy=multi-user.target
 ```
 
+| Section / 속성 | 의미 |
+|---|---|
+| `[Unit]`, `After=` | 다른 Unit과의 순서. `Wants=`·`Requires=`와 별개 |
+| `[Service]`, `ExecStart=` | 실행 대상과 실행 방식. 절대경로 또는 표준 검색 경로의 단순 파일명 |
+| `User=`, `Group=` | 시스템 서비스의 실행 계정. 필요 이상의 root 권한을 피한다 |
+| `Restart=`, `RestartSec=` | 실패 시 재시작 등 정책과 지연. start-limit과 함께 검토 |
+| `[Install]`, `WantedBy=` | enable 시 연결될 target |
+
+`After=network.target`은 네트워크가 실제 준비되었음을 보장하지 않는다. 필요하면 `Wants=network-online.target`과 `After=network-online.target`, 배포판의 wait-online 구성을 함께 검토한다. `ExecStart=`는 interactive shell의 PATH를 그대로 사용하지 않는다. `systemd-path search-binaries-default`로 기본 경로를 확인할 수 있다.
+
 ## 2. Unit 상태 — systemctl
 
 `start`·`stop`은 **지금 실행**, `enable`·`disable`은 **자동 시작 연결**, `status`는 **관찰**이다.
@@ -83,10 +95,29 @@ WantedBy=multi-user.target
 | `systemctl enable <service>` | 부팅 시 자동 시작 |
 | `systemctl disable <service>` | 자동 시작 해제 |
 | `systemctl daemon-reload` | 서비스 파일 변경 시 데몬 리로드 |
+| `systemctl reload <service>` | 서비스가 지원하는 설정 재로딩 |
+| `systemctl is-active <service>` | 현재 활성 상태 |
+| `systemctl --failed` | 실패한 Unit 목록 |
 | `systemctl is-enabled <service>` | 자동 시작 여부 확인 |
 | `systemctl reset-failed` | 실패한 서비스 상태 초기화 |
 
 > 사용자 서비스: `systemctl --user start myapp.service`
+
+`enable --now`는 등록과 시작을, `disable --now`는 등록 해제와 종료를 함께 수행한다. `daemon-reload`는 manager의 Unit 정의 갱신이고, 서비스 `reload`는 해당 서비스가 정의한 재로딩 기능이다. 지원하지 않으면 restart가 필요한지 확인한다.
+
+### 사용자 manager와 세션
+
+사용자 Unit은 일반적으로 `User=` 없이 manager 소유 사용자로 실행하며 `WantedBy=default.target`을 사용한다. `systemctl --user`는 사용자 D-Bus에 요청한다. 로그인 세션 없이 계정만 전환하면 `Failed to connect to bus`가 발생할 수 있다. 사용자 manager와 실제 bus 소켓이 있는지 확인하고 필요할 때 현재 사용자로 다음을 진단한다.
+
+```sh
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+ls -l "$XDG_RUNTIME_DIR/bus"
+systemctl --user status myapp.service
+journalctl --user -u myapp.service -f
+```
+
+관리자 조회는 권한이 허용될 때 `journalctl _SYSTEMD_USER_UNIT=myapp.service`도 가능하다. 직접 로그인에서도 문제가 반복되면 PAM·세션·linger 구성을 확인한다.
 
 ### 서비스 삭제
 
@@ -111,7 +142,8 @@ systemctl --user reset-failed
 ### 사용자 서비스 유지 (로그아웃 후에도)
 
 ```bash
-loginctl enable-linger {username}
+sudo loginctl enable-linger {username}
+loginctl show-user {username} -p Linger
 ```
 
 ---
@@ -231,3 +263,16 @@ journalctl --since "-2hour"
 # 특정 서비스 + 최근 50개 + 오류만
 journalctl -u my-service -n 50 -p err
 ```
+
+## 5. 서비스 진단 순서
+
+```text
+Unit 존재·정의 (systemctl cat)
+ → manager 최신 정의 (daemon-reload)
+ → 현재 상태 (systemctl status / is-active)
+ → 실행 로그 (journalctl -u)
+ → 실행 계정·권한·경로
+ → 의존성·순서 조건
+```
+
+공식 매뉴얼: `man systemd.service` · `man systemd.unit` · `man systemd.timer` · `man systemd.special`
