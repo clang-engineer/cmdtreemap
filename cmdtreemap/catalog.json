@@ -3451,6 +3451,34 @@
           "name": "mosh",
           "description": "불안정한 네트워크에서도 끊김에 강한 원격 터미널 도구",
           "tldr": "mosh"
+        },
+        {
+          "name": "localsend-cli",
+          "tool_id": "localsend",
+          "kind": "cli",
+          "role": "주변 기기 파일·텍스트 전송",
+          "platforms": [
+            "macos",
+            "linux"
+          ],
+          "description": "LocalSend Protocol v2 기반 송신용 CLI. 주변 기기를 발견하거나 개별 IP를 지정해 파일·디렉터리·텍스트를 전송한다.",
+          "usage": "localsend-cli send [--to <기기 이름|IP>] <파일·디렉터리...> 또는 --text <텍스트|->",
+          "examples": [
+            "localsend-cli send report.pdf — 수신 기기 선택",
+            "localsend-cli send --to 192.168.1.20 report.pdf — IP 직접 지정"
+          ],
+          "install": "brew install localsend-cli",
+          "url": "https://github.com/localsend/localsend",
+          "official": [
+            {
+              "label": "공식 CLI 문서",
+              "url": "https://github.com/localsend/localsend#command-line-interface"
+            },
+            {
+              "label": "LocalSend Protocol",
+              "url": "https://github.com/localsend/protocol"
+            }
+          ]
         }
       ],
       "relations": [
