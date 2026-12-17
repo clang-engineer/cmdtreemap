@@ -63,7 +63,7 @@ localsend-cli send --to 192.168.1.20 report.pdf
 | 입력 형태 | 예시 |
 |---|---|
 | 문자열 | `localsend-cli send --to "iPhone" --text "https://localsend.org"` |
-| 표준 입력 | `echo "Hello" | localsend-cli send --to "iPhone" --text -` |
+| 표준 입력 | `echo "Hello" \| localsend-cli send --to "iPhone" --text -` |
 
 `--text -`는 stdin에서 텍스트를 읽는다. 파일 경로를 열거하는 모드와 구분한다. 큰 텍스트·바이너리 데이터의 제한은 공식 CLI 문서를 확인한다.
 
