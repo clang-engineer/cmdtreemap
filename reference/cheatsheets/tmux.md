@@ -25,6 +25,8 @@ Terminal의 tmux Client
    └─ 상태 표시·값 표현·이벤트·설정
 ```
 
+Session은 Window를 참조하며 하나의 Window가 여러 Session에 연결될 수 있다. Client는 Socket으로 Server와 통신한다.
+
 **Client는 Server에 접속하는 주체**이며 Session의 하위 대상이 아니다. Pane은 PTY를 통해 Shell·프로그램을 실행한다. Client를 detach해도 Server가 유지되는 동안 작업은 계속될 수 있다. 대괄호 번호는 아래 본문 절을 가리키며, 위 그림은 **포함 관계와 기능 적용 관계를 구분**한다.
 
 설치와 환경별 설정은 [공식 README](https://github.com/tmux/tmux)에서 확인한다. 기본 설정 파일은 `~/.tmux.conf`다.
@@ -116,9 +118,29 @@ Pane은 PTY(의사 터미널)를 통해 Shell·프로그램을 실행하는 영�
 | 표시·마크 | `Prefix m` / `Prefix M` | Pane 마크 / 마크 해제 |
 | 다른 Pane과 교환·합치기 | `swap-pane` / `join-pane` | Source·Target을 지정해 조작 |
 
-`swap-pane`·`join-pane`은 키 하나로 외우기보다 **Source(`-s`) → Target(`-t`)** 관계로 이해한다. Session 간 이동은 [관련 글](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-10-25-tmux-pane-window-cross-session.md)을 참고한다.
+`swap-pane`·`join-pane`은 키 하나로 외우기보다 **Source(`-s`) → Target(`-t`)** 관계로 이해한다.
 
-**Pane·Window 이동 패턴:** `join-pane -s <source> -t <target>`은 Pane을 다른 Window로 옮기고, `break-pane`은 Pane을 새 Window로 분리한다. `swap-pane` / `swap-window`는 위치를 교환하고 `move-window`는 Window를 이동한다. 실제 대상 지정과 예시는 [관련 글](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-10-25-tmux-pane-window-cross-session.md) 참고.
+**Pane·Window 이동 패턴:** `join-pane -s <source> -t <target>`은 Pane을 다른 Window로 옮기고, `break-pane`은 Pane을 새 Window로 분리한다. `swap-pane` / `swap-window`는 위치를 교환하고 `move-window`는 Window를 이동한다.
+ 
+| `join-pane` 옵션 | 의미 |
+|---|---|
+| `-s` / `-t` | 가져올 Pane / 붙일 기준 Pane (소스는 명시 권장) |
+| `-h` / `-v` | 좌우 / 상하 배치 (경계선 방향이 아님) |
+| `-b` | 기준 Pane 왼쪽 또는 위에 배치 |
+| `-d` | 이동된 Pane을 선택하지 않음 |
+
+```sh
+tmux join-pane -s :3 -t :1 -h
+tmux join-pane -s source:editor -t work:logs -h
+tmux move-window -t work:
+tmux move-window -s source:2 -t work:5
+tmux list-panes -a -F '#{session_name}:#{window_index}.#{pane_index} #{pane_id} #{pane_tty} #{pane_pid} #{pane_current_command}'
+```
+
+`work:`는 빈 슬롯이 필요한 이동 명령에서 다음 빈 index를 가리킬 수 있다. Pane의 ID·PTY·실행 프로세스는 재배치해도 보존된다. `pane_pid`는 최초 프로세스 PID이고 `pane_current_command`는 현재 명령 이름이다. 마지막 Pane을 옮기면 빈 Window가, 마지막 Window를 옮기면 빈 Session이 사라질 수 있다.
+
+**한 Pane만 잠시 분리:** Zoom은 하나만 크게 표시하는 기능이다. 반대로 특정 Pane을 빼 두려면 `break-pane -d -n _stash` 후 `join-pane -s :_stash`로 되돌릴 수 있다. 배치 좌표는 자동 복원되지 않는다. 이름 충돌을 피하고, 토글을 자동화할 때 tmux의 포맷 선행 확장과 셸 문자열을 구분한다. 설정에서 바인딩을 제거한 경우 실행 서버에 기존 바인딩이 남을 수 있다.
+
 
 <a id="floating-pane"></a>
 
@@ -239,8 +261,7 @@ Chezmoi로 관리하는 적용 전 source를 비교하려면 마지막 인수를
 ## 필요한 경우 확장하기
 
 - **기본 키와 옵션의 정확한 동작:** [tmux 공식 매뉴얼](https://man7.org/linux/man-pages/man1/tmux.1.html)
-- **Pane·Window를 다른 Session으로 이동:** [target 지정과 join-pane / move-window](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-10-25-tmux-pane-window-cross-session.md)
 - **OSC52 클립보드:** [터미널과 tmux의 클립보드 경계](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/terminal/2026-06-10-terminal-clipboard.md)
 - **플러그인 비교·선택:** [추출·관리·기록 플러그인 비교](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-07-11-tmux-plugins-beyond-essentials.md)
 - **Hook의 이벤트와 대상:** [Hook의 함정](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/reference/troubleshooting/2026-07-11-hook-window-id-kill-pane.md)
-- **작업공간 구조와 자동화:** [Session·Window·Pane과 대상 지정](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-10-25-tmux-pane-window-cross-session.md) · [세션 부트스트랩](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-02-21-tmux-bootstrap.md)
+- **작업공간 구조와 자동화:** [세션 부트스트랩](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-02-21-tmux-bootstrap.md)
