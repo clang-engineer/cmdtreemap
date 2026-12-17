@@ -38,15 +38,43 @@ Shell에서 디렉터리 방문
 
 ## 2. 셸 통합·진단
 
-### Shell 통합
+### 설치와 Shell 통합
 
-```zsh
-eval "$(zoxide init zsh)"
+```sh
+brew install zoxide fzf  # fzf는 zi의 대화형 선택에 사용
 ```
+
+```sh
+# ~/.zshrc
+eval "$(zoxide init zsh)"
+# ~/.bashrc
+eval "$(zoxide init bash)"
+```
+
+```fish
+# ~/.config/fish/config.fish
+zoxide init fish | source
+```
+
+공식 설치 가이드는 초기화 코드를 셸 설정 끝에 두도록 권장한다. 사용 중인 셸에 해당하는 한 가지 초기화만 적용한다.
 
 기본 alias/function으로 `z`와 `zi`가 제공된다.
 
 **역할 구분:** `zoxide init zsh`는 방문 기록용 셸 훅과 `z`·`zi` 함수를 생성한다. `zoxide query`는 DB 검색만, `add`·`remove`는 경로 DB 변경을 수행한다. 기록되지 않은 경로는 직접 방문하거나 `zoxide add`로 등록한다.
+
+**왜 별도 초기화가 필요한가?** 외부 실행 파일인 zoxide는 목적지를 계산할 수 있지만 부모 셸의 현재 디렉터리를 직접 바꿀 수 없다. `init`이 출력한 코드를 현재 셸에서 `eval`·`source`로 실행해야 이동 함수와 기록 훅이 등록된다. 셸 변경 시 알고리즘이나 DB를 다시 만드는 것이 아니라 초기화 연결부를 바꾸면 된다.
+
+`z ..`, `z ~/work`처럼 실제 경로를 줄 수도 있다. `zoxide init zsh --cmd cd`로 초기화하면 명령 이름을 `cd`와 `cdi`로 바꿀 수 있다.
+
+### 기록 관리와 이관
+
+| 목적 | 명령 |
+|---|---|
+| 대화형 기록 편집 | `zoxide edit` |
+| autojump 기록 가져오기 (macOS 예시) | `zoxide import --from=autojump ~/Library/autojump/autojump.txt` |
+| 기존 rupa/z 기록 가져오기 | `zoxide import --from=z ~/.z` |
+
+이관 후 기존 도구의 초기화는 제거해 중복 바인딩을 피한다. 원하는 경로가 먼저 나오지 않으면 `zoxide query -ls`로 점수를 확인하고 직접 방문·추가·제거하거나 대화형 편집을 사용한다.
 
 ## 관련
 
