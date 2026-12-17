@@ -1,163 +1,72 @@
-# devkit
+# cmdtreemap
 
-**Developer tool maps, cheatsheets, and reusable templates.**
-
-Explore tools by purpose, discover their relationships, and find practical command references.
-
-## Explore
-
-- [Interactive Devkit](https://clang-engineer.github.io/devkit/)
-- [Cheatsheets](reference/cheatsheets/README.md)
-- [Tool ecosystem map](reference/tool-ecosystem.md)
-- [Terminal explorer (cmdtreemap)](cmdtreemap/README.md)
-- [Reusable templates](templates/README.md)
-
-## Developer ecosystems
-
-A high-level map of complementary tool families, with representative projects.
-These are conceptual groupings, not an exhaustive inventory or installation list.
-The same project may serve multiple roles; the catalog remains the source of truth for interactive classifications.
+`cmdtreemap`은 CLI 도구의 관계와 변화 흐름을 터미널에서 탐색하는 도구다.
+블로그의 `data/tool-catalog.json`과 같은 도구 지도 데이터를 사용한다.
+핵심은 목록이 아니라 `top → htop → btop` 같은 관계 흐름에서 문제·개선점·남은 한계를 파악하는 것이다.
+화살표는 데이터에 정의된 대안·보완 등의 관계이며, 실제 출시 연대순을 뜻하지 않는다.
 
 ```text
-AI Agent Ecosystem
-├── Core
-│   ├── LLM                    Claude, GPT, Gemini
-│   └── Agent Runtime          Pi, OMP, OpenCode, Codex
-├── Harness / Extensions
-│   ├── Rules & Prompts        AGENTS.md, Ponytail
-│   ├── Skills                 Impeccable, Superpowers, OpenSpec skills
-│   ├── Tools                  RTK, Graphify, agent-browser
-│   ├── MCP                    Context7, Serena
-│   ├── Hooks & Plugins        Pi extensions, OpenCode plugins
-│   └── Memory & Context       codebase-memory-mcp, Headroom
-├── Bundles                    ECC, oh-my-opencode
-└── Orchestration              workmux, Orca
-
-Terminal Ecosystem
-├── Terminal Emulators         Ghostty, Kitty, Alacritty
-├── Shells                     Fish, Zsh, Bash, Nushell
-├── Shell Prompts              Starship, Oh My Posh
-├── Terminal Multiplexers      tmux, Zellij, Herdr
-├── Shell Plugins              fzf.fish, zsh-autosuggestions
-├── Search & Navigation        fzf, fd, ripgrep, zoxide
-├── File Managers              Yazi, Ranger
-├── Text Processing            awk, sed, jq
-├── Command History            Atuin
-└── Command References         tldr, Navi
-
-Editor Ecosystem
-├── Editors                    Vim, Neovim, Helix, VS Code
-├── Language Servers           clangd, rust-analyzer, gopls
-├── Syntax Parsers             Tree-sitter
-├── Debug Adapters             debugpy, codelldb
-├── Plugins                    Telescope, nvim-dap
-├── Formatting                 Prettier, StyLua
-├── AI Assistants              Copilot, CodeCompanion.nvim
-└── Distributions              LazyVim, AstroNvim, NvChad
-
-Software Development Ecosystem
-├── Languages & Compilers      Go, Rust, GCC, LLVM
-├── Build Systems              Make, CMake, Gradle
-├── Testing                    pytest, JUnit
-├── Code Quality               Ruff, ESLint, SonarQube
-└── Debugging                  GDB, LLDB, Delve
-
-Version Control & Collaboration Ecosystem
-├── Version Control            Git, Jujutsu, Mercurial
-├── Git Clients                lazygit, GitHub CLI
-├── Diff & Merge               delta, difftastic, Meld
-├── Repository Platforms       GitHub, GitLab, Forgejo
-└── Code Review                Gerrit, reviewdog
-
-Container Ecosystem
-├── Container Runtimes         containerd, CRI-O, runc
-├── Image Builders             BuildKit, Buildah
-├── Registries                 Harbor, Distribution
-├── Orchestration              Kubernetes, Docker Compose
-├── Management Tools           Docker CLI, lazydocker, k9s
-├── Networking                 Cilium, Calico
-├── Storage                    Rook, Longhorn
-└── Security & Analysis        Trivy, dive
-
-Developer Environment Ecosystem
-├── Package Managers           Homebrew, Scoop, apt
-├── Runtime Managers           mise, asdf
-├── Dotfile Managers           chezmoi, GNU Stow
-├── Task Runners               just, Task
-├── Environment Managers       direnv, Devbox
-└── Secrets Managers           sops, Infisical
-
-Desktop & Workspace Ecosystem
-├── Window Managers            i3, Sway, AeroSpace
-├── Launchers                  Raycast, Tinycast
-├── Desktop Automation         Hammerspoon, AutoHotkey
-├── System Monitoring          btop, Glances
-└── Theme Management           Tinted Theming
-
-Network & API Ecosystem
-├── HTTP Clients               curl, HTTPie, Bruno
-├── Network Diagnostics        mtr, Wireshark
-├── Remote Access              OpenSSH, Mosh, xxh
-├── Network Proxies             Nginx, Caddy, Traefik
-└── API & Load Testing         k6, Newman
-
-Infrastructure & Delivery Ecosystem
-├── Infrastructure as Code     Terraform, OpenTofu
-├── Configuration Management   Ansible, Puppet
-├── CI/CD                      GitHub Actions, Jenkins
-├── GitOps                     Argo CD, Flux
-└── Deployment & Packaging      Coolify, Helm
-
-Data Ecosystem
-├── Databases                  PostgreSQL, DuckDB, SQLite
-├── Search Engines             Elasticsearch, OpenSearch
-├── Data Processing            Spark, Polars
-├── Data Integration           Airbyte, Logstash
-├── Database Clients           Harlequin, DBeaver
-├── Messaging & Streaming      Kafka, NATS
-├── Workflow Orchestration     Airflow, Dagster
-└── Visualization              Superset, Metabase
-
-Observability Ecosystem
-├── Metrics                    Prometheus
-├── Logs                       Loki, Elasticsearch
-├── Traces                     Jaeger, Tempo
-├── Collectors                 OpenTelemetry Collector, Fluent Bit
-├── Visualization              Grafana, Kibana
-└── Alerting                   Alertmanager
+기본 명령어 → 대안 도구 → 문제 → 해결 → 경계 → tldr → 공식 문서
 ```
 
-LLMs, specifications, and interfaces appear where they explain the ecosystem,
-even when they are not standalone tools tracked by the catalog.
-Agent-specific integrations are classified by primary purpose, not merely by
-whether they expose MCP, a CLI, or a plugin. Security is a cross-cutting
-concern spanning development, infrastructure, data, and operations.
+도구 변화의 관점, 환경별 선택과 자료 보강 기준은 [CLI reference](https://clang-engineer.github.io/reference/tools/tool-map/)를 참고한다.
 
-See the [tool ecosystem map](reference/tool-ecosystem.md) for extension
-relationships and [Radar](https://clang-engineer.github.io/radar/) for trends.
+## 관계 이유 표시 원칙
 
-## How it works
+터미널 트리에는 도구 이름 뒤에 핵심 개선점을 표시한다.
 
 ```text
-reference/catalog.json
-    ├── reference-explorer (Web)
-    └── cmdtreemap (Go TUI)
+cat
+└─ bat [대안] — 구문강조 · 줄번호
 ```
 
-The catalog owns tool classifications, relationships, and document links. The web UI is maintained separately in [reference-explorer](https://github.com/clang-engineer/reference-explorer).
+- 트리: `solution`의 쉼표 구분 항목 중 앞의 1~2개를 최대 48자로 요약한다. 관계 유형이 있으면 이름 뒤에 대안·대체·보완·래퍼·특화 등의 라벨을 표시한다.
+- 상세: `기존 도구의 문제 → 새 도구의 개선점 → 남은 한계` 순서로 전체 내용을 보여준다. 문제가 없으면 `why`를 사용한다.
+- 이유나 개선점을 독립 노드로 만들지 않는다. 트리 깊이나 펼치기 단계를 추가하지 않고 도구를 선택한다.
+- 이 표시는 데이터에 정의된 대안·보완 관계이며, 실제 탄생 배경이나 계보를 입증하는 것은 아니다.
 
-## Repository layout
+## 구조와 소유권
 
-| Path | Purpose |
+Go 모델과 터미널 UI는 `internal/`에서 관리한다. 웹 지도는 별도 npm 패키지
+`@clang.engineer/reference-explorer`가 담당하므로 cmdtreemap 아래에는 웹 렌더러를 두지 않는다.
+
+카탈로그와 치트시트의 원본은 [블로그](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/data/tool-catalog.json)에서 관리한다.
+Go 내장용 `catalog.json`은 `make prepare` 또는 `go generate`로 생성하는 스냅샷이다. 로컬 블로그 작업을 검증하려면 `make prepare CATALOG=/path/to/blog/data/tool-catalog.json`을 실행한다.
+일반 실행과 테스트는 내장 스냅샷을 사용하므로 네트워크 없이도 동작한다(의존성 설치 및 tldr 요청 제외).
+
+## CLI 실행
+
+개발 중에는 프로젝트 루트에서 실행한다.
+
+```bash
+cd /path/to/cmdtreemap
+make cli
+```
+
+빌드 후 실행하려면:
+
+```bash
+go generate
+go build -o cmdtreemap .
+./cmdtreemap
+```
+
+### CLI 키보드
+
+| 키 | 동작 |
 |---|---|
-| `reference/catalog.json` | Canonical tool taxonomy, relationships and document links |
-| `reference/cheatsheets/` | Detailed command references |
-| `cmdtreemap/` | Go terminal explorer |
-| `templates/` | Reusable project and shell templates |
+| `↑`/`k`, `↓`/`j` | tree 이동 |
+| `Enter` | 명령어 선택·상세 보기 |
+| `/` | tree 필터 |
+| `Tab` | 상세 패널로 이동 |
+| `t` | 상세 화면에서 tldr 표시 |
+| `b`, `Esc` | 뒤로 가기 |
+| `q`, `Ctrl+C` | 종료 |
 
-Run `make test` for catalog and Go tests, `make test-cli` for the TUI, and `make prepare` to refresh the embedded catalog.
+## 개발 및 배포
 
-## Contributing
+- 공통 카탈로그: [블로그 데이터](https://raw.githubusercontent.com/clang-engineer/clang-engineer.github.io/main/data/tool-catalog.json)
+- 웹 탐색: [Devkit](https://clang-engineer.github.io/devkit/)
+- 웹 UI 원본: [reference-explorer](https://github.com/clang-engineer/reference-explorer)
 
-- [Catalog and development guide](docs/catalog.md)
-- [Cheatsheet writing guidelines](reference/CHEATSHEET_GUIDELINES.md)
+카탈로그 변경은 블로그에서 진행하고 `make prepare`로 내장 데이터를 갱신한 후 `make test`, `go vet ./...`, `make build`를 실행한다. 생성된 catalog.json도 커밋한다.
