@@ -81,6 +81,9 @@ Lens는 Elasticsearch의 집계 결과를 시각화한다. Discover에서 문서
 | Bar / Breakdown | 어떤 서비스·상태 코드가 많은가? |
 | Metric | 총 요청·오류 건수는? |
 | Table | 상위 서비스·호스트는? |
+| Pie / Donut | 작은 범주의 비율은? |
+| Heatmap | 두 차원에서 분포는? |
+| Maps | 위치 데이터의 공간 분포는? |
 
 시각화는 집계 결과다. **Dashboard에서 보이는 값은 필터·시간 범위·집계 방식에 따라 달라진다.** 저장된 차트 자체가 원본 데이터를 복제하는 것은 아니다.
 
@@ -115,6 +118,37 @@ Console에서는 HTTP 메서드·경로·JSON Body를 작성한다. 위 예시�
 | Space | 콘텐츠·기능의 논리적 분리 |
 | Role / Privilege | Elasticsearch 데이터·Kibana 기능 접근 권한 |
 | Alerting | 조건에 따른 탐지·알림 (설치 기능·권한 의존) |
+
+### Saved Objects — 환경 간 구성 이전
+
+대시보드나 Data View의 설정은 Saved Objects로 관리한다. Stack Management → Saved Objects에서 NDJSON을 export/import한다. 원본 Elasticsearch 데이터나 계정이 함께 복사되는 것은 아니다. 내보낼 때 관련 객체를 포함하면 Data View·시각화 등 참조 객체도 함께 내보낼 수 있다.
+
+```http
+POST kbn:/api/saved_objects/_export
+{
+  "objects": [{"type": "dashboard", "id": "<dashboard-id>"}],
+  "includeReferencesDeep": true
+}
+```
+
+API 호출에는 인증과 필요한 권한이 필요하다. HTTP 클라이언트에서는 `kbn-xsrf: true` 헤더를 사용한다. 버전별 import/export 호환성은 [Saved Objects 공식 문서](https://www.elastic.co/docs/explore-analyze/find-and-organize/saved-objects)를 참고한다.
+
+### Alerting — 탐지와 알림 전달
+
+```text
+Rule → 주기적으로 데이터 / 조건 평가
+     → 조건 충족 → Action → Connector → Email / Slack / Webhook 등
+```
+
+| 구성 | 목적 |
+|---|---|
+| Index threshold | 집계 값이 임계값을 넘는지 검사 |
+| Elasticsearch query | 검색 결과가 정의한 조건을 만족하는지 검사 |
+| Connector | 외부 알림 시스템의 연결 설정 (여러 Rule에서 재사용) |
+
+### 버전 경계
+
+7.x의 Index Pattern은 8.x에서 Data View 명칭으로 변경되었다. 8.x의 신규 Elasticsearch 설치는 보안 자동 구성 조건에 해당하면 기본적으로 인증과 TLS를 설정하므로 업그레이드·클라이언트 연결 시 기존 보안 구성을 확인한다. 신규 시각화는 Lens를 우선하며 TSVB 같은 기존 편집기의 최신 지원 범위는 공식 문서에서 확인한다.
 
 **데이터가 안 보일 때:** Elasticsearch에서 문서 존재 확인 → Data View 범위 확인 → 시간 필드·시간 범위 확인 → KQL·Filter 확인 → 사용자 권한 확인 순으로 좁힌다. Kibana 화면에 결과가 없다고 곧바로 Logstash 수집 실패로 단정하지 않는다.
 
