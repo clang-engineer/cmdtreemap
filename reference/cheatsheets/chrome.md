@@ -50,6 +50,17 @@
 
 `⌘⇧R`는 현재 페이지의 새로고침 방식만 바꾼다. 브라우저 전체의 캐시나 방문 기록을 지우는 명령은 아니다.
 
+## 확장 프로그램 단축키
+
+1. 주소창에 `chrome://extensions/shortcuts`를 입력한다.
+2. 확장 이름 아래에서 원하는 동작 옆의 편집 아이콘을 누르고 키 조합을 입력한다.
+3. 일반 웹 탭에서 단축키를 눌러 동작을 확인한다.
+
+목록에는 확장이 등록한 동작만 나온다. Chrome이나 macOS가 이미 사용하는 조합은 우선권이 있으므로, 동작하지 않으면 다른 조합을 지정한다. Vimium의 `f` 같은 페이지 내 키맵은 이 화면이 아니라 Vimium 자체 설정에서 바꾼다.
+
+어떤 확장이 필요한지는 [개발자를 위한 크롬 확장 비교](https://clang-engineer.github.io/posts/reference/tools/2026-12-16-chrome-extensions-for-developers/)를 참고한다.
+
 ## 공식 문서
 
 - [Chrome 전체 단축키 (Mac / Windows / Linux)](https://support.google.com/chrome/answer/157179?hl=ko)
+- [Chrome 확장 프로그램 단축키 규칙](https://developer.chrome.com/docs/extensions/reference/api/commands)
